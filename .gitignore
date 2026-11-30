@@ -5,3 +5,6 @@ photos/
 # source résumés (the published copies live in public/files/)
 /Olalekan Amoo Mechanical Engineering Resume.pdf
 /Olalekan_Amoo_Resume --.pdf
+
+# private job-outreach workspace (contacts, email log): never commit
+/outreach/

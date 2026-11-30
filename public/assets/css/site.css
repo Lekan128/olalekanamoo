@@ -219,8 +219,8 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .btn--primary { }
 .btn--ghost { --bg: transparent; --fg: var(--cl-brand); --bd: var(--cl-border-strong); }
 .btn--ghost:hover { --bg: var(--cl-brand-soft); --bd: var(--cl-brand); }
-.btn--light { --bg: var(--cl-surface); --fg: var(--band); --bd: var(--cl-surface); }
-:root[data-theme="dark"] .btn--light { --fg: #17392D; --bg: #F2F8F6; --bd: #F2F8F6; }
+/* Sits on the always-dark band, so its colours are fixed rather than theme tokens (cl-surface turns dark in dark mode). */
+.btn--light { --bg: #FCFFFE; --fg: #17392D; --bd: #FCFFFE; }
 .btn--light:hover { --bg: var(--band-text); --bd: var(--band-text); }
 .btn--outline-light { --bg: transparent; --fg: #fff; --bd: var(--band-line); }
 .btn--outline-light:hover { --bg: rgb(198 233 218 / .1); --bd: var(--band-muted); }

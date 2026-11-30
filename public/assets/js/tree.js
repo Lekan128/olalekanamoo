@@ -16,7 +16,7 @@
   const CONTACT = './#contact';
   const items = [
     {
-      id: 'flexisaf', kind: 'role', branch: 'b2', t: 0.62, len: 60, size: 74,
+      id: 'flexisaf', kind: 'role', branch: 'b2', t: 0.62, len: 60, mLen: 105, size: 74,
       label: 'Flexisaf · now',
       title: 'Associate Full-Stack Engineer', org: 'Flexisaf Edusoft Limited', when: 'Jan 2025 – Present',
       summary: 'An education platform serving 100K+ students and 300+ tenants. I help build it, keep it fast and keep it running.',
@@ -76,7 +76,7 @@
       links: [['Read the code on GitHub', 'https://github.com/Lekan128/stock-up-api']],
     },
     {
-      id: 'digital', kind: 'project', branch: 't2', t: 0.97, len: 36, size: 54,
+      id: 'digital', kind: 'project', branch: 't2', t: 0.97, len: 36, mLen: 34, size: 54,
       label: 'Digital Alertness',
       title: 'Digital Alertness', org: 'Android wellness app', when: 'Side project',
       summary: 'A gentle nudge after you’ve been scrolling social media for too long.',
@@ -234,8 +234,16 @@
     const dy = dropDistance(it);
     const spin = it.x < 500 ? -24 : 24;
     const end = `translateY(${dy}px) rotate(${spin}deg)`;
-    if (!animate || reduce) {
+    // Set the resting position with the CSS transform transition (hover wiggle) switched off,
+    // or the browser animates from 0 to here again and the fruit appears to fall twice.
+    const rest = () => {
+      body.style.transition = 'none';
       body.style.transform = end;
+      body.offsetWidth;
+      body.style.transition = '';
+    };
+    if (!animate || reduce) {
+      rest();
       return Promise.resolve();
     }
     const anim = body.animate(
@@ -247,7 +255,7 @@
       ],
       { duration: 780 }
     );
-    return anim.finished.then(() => { body.style.transform = end; anim.cancel(); });
+    return anim.finished.then(() => { rest(); anim.cancel(); });
   }
 
   function pluck(it) {
