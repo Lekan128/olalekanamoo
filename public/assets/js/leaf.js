@@ -44,7 +44,8 @@
     if (layer) return layer;
     layer = document.createElement("div");
     layer.setAttribute("aria-hidden", "true");
-    layer.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden;contain:strict";
+    // above the sticky header (50) so a leaf is visible from the very top, below Tree mode's sheet (55+) and menus
+    layer.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:51;overflow:hidden;contain:strict";
     document.body.appendChild(layer);
     addEventListener("pointermove", e => { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
     addEventListener("pointerdown", e => active.forEach(l => l.tryCatch(e.clientX, e.clientY)), { passive: true, capture: true });
@@ -53,9 +54,11 @@
   }
   const isOff = () => store.get("cl-leaf-off") === true || reducedQ.matches;
 
-  /** Drop one leaf. opts: { x, y } start in viewport px; { force } lets a milestone add a second or third. */
+  /** Drop one leaf. opts: { x, y } start in viewport px; { force } lets a milestone add a second or third;
+      { summoned } means the visitor asked for it ("Call a leaf"), so it comes even if ambient leaves are off. */
   function drop(opts = {}) {
-    if (isOff() || document.hidden || (active.size && !opts.force)) return null;
+    const off = opts.summoned ? reducedQ.matches : isOff();
+    if (off || document.hidden || (active.size && !opts.force)) return null;
     ensureLayer();
     const palette = COLORS[season()] || COLORS.evergreen;
     const size = rand(16, 22), color = palette[Math.floor(Math.random() * palette.length)];
@@ -130,12 +133,15 @@
       b.setAttribute("aria-pressed", String(!off));
       b.querySelector("[data-leaf-state]").textContent = off ? "off" : "on";
     });
+    document.querySelectorAll("[data-leaf-call]").forEach(b => (b.hidden = reducedQ.matches));
   }
 
   window.Clearleaf = { leaf: { drop, moment, ambient, disable: () => setOff(true), enable: () => setOff(false), get season() { return season(); } } };
   const init = () => {
     sync();
     document.querySelectorAll("[data-leaf-toggle]").forEach(b => b.addEventListener("click", () => setOff(store.get("cl-leaf-off") !== true)));
+    // "Call a leaf": one leaf from a random spot along the top of the screen
+    document.querySelectorAll("[data-leaf-call]").forEach(b => b.addEventListener("click", () => drop({ force: true, summoned: true })));
     if (document.body.dataset.clLeaf === "ambient") ambient();
   };
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init) : init();
