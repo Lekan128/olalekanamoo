@@ -1,5 +1,28 @@
 // Small progressive enhancements. Everything works without this file.
 (() => {
+  // theme: follows the system until the visitor picks one; the choice is remembered
+  const root = document.documentElement;
+  const darkQ = matchMedia('(prefers-color-scheme: dark)');
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  const current = () => root.dataset.theme || (darkQ.matches ? 'dark' : 'light');
+  const syncTheme = () => {
+    const t = current();
+    metaTheme && metaTheme.setAttribute('content', t === 'dark' ? '#0C1210' : '#F5FAF8');
+    document.querySelectorAll('.theme-btn').forEach(b => {
+      const label = t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+      b.setAttribute('aria-label', label); b.title = label;
+    });
+  };
+  document.querySelectorAll('.theme-btn').forEach(b => b.addEventListener('click', () => {
+    const next = current() === 'dark' ? 'light' : 'dark';
+    // picking the same as the system means "follow the system" again
+    if (next === (darkQ.matches ? 'dark' : 'light')) { delete root.dataset.theme; try { localStorage.removeItem('theme'); } catch {} }
+    else { root.dataset.theme = next; try { localStorage.setItem('theme', next); } catch {} }
+    syncTheme();
+  }));
+  darkQ.addEventListener('change', syncTheme);
+  syncTheme();
+
   const header = document.querySelector('.site-header');
   const onScroll = () => header && header.classList.toggle('is-scrolled', scrollY > 8);
   addEventListener('scroll', onScroll, { passive: true });
@@ -33,6 +56,15 @@
     if (contact) new IntersectionObserver(([e]) => { atContact = e.isIntersecting || e.boundingClientRect.top < 0; sync(); }).observe(contact);
   }
 
+  // the falling leaf stays away while someone is reading the form or writing to me
+  const lead = document.getElementById('lead');
+  if (lead && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) document.body.dataset.leafQuiet = 'true';
+      else delete document.body.dataset.leafQuiet;
+    }).observe(lead);
+  }
+
   // contact form: submit in place (Netlify Forms), keep the visitor on the page
   const box = document.getElementById('lead');
   const form = box && box.querySelector('form');
@@ -51,7 +83,10 @@
         });
         if (!res.ok) throw new Error(res.status);
         box.classList.add('is-sent');
-        box.querySelector('.form-status').focus?.();
+        const status = box.querySelector('.form-status');
+        status.focus?.();
+        // a notable moment: one leaf drifts down over the thank-you
+        window.Clearleaf?.leaf.moment(status, 'message-sent', { repeat: true });
       } catch {
         err.hidden = false;
         btn.disabled = false;

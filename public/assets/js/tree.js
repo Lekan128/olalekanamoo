@@ -5,6 +5,8 @@
   const svg = stage.querySelector('svg');
   const layout = document.getElementById('tree');
   const panel = document.getElementById('panel');
+  const scroller = panel.querySelector('.panel-scroll');
+  const sheetMode = matchMedia('(max-width: 900px)');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const GROUND = 884; // y of the soil line in SVG units
   // On phones, crop the drawing to the canopy + soil so everything is ~25% bigger.
@@ -107,7 +109,7 @@
   const leafG = svg.getElementById ? svg.querySelector('#leaves') : null;
   if (leafG) {
     const blobs = [...svg.querySelectorAll('#canopy-back circle')];
-    const colors = ['#8fab78', '#9fb889', '#b7cba2', '#7e9c69'];
+    // colours come from the theme (tree.css), so the canopy works in light and dark
     let html = '';
     blobs.forEach(c => {
       const cx = +c.getAttribute('cx'), cy = +c.getAttribute('cy'), r = +c.getAttribute('r');
@@ -118,7 +120,7 @@
         if (y > 610) continue;
         const rot = (a * 180) / Math.PI + 90 + (rnd() * 40 - 20);
         const s = 0.7 + rnd() * 0.6;
-        html += `<path d="M0 0c6-9 20-9 26 0-6 8-20 8-26 0z" fill="${colors[(rnd() * 4) | 0]}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(0)}) scale(${s.toFixed(2)})"/>`;
+        html += `<path d="M0 0c6-9 20-9 26 0-6 8-20 8-26 0z" class="t-leaf-${1 + ((rnd() * 4) | 0)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(0)}) scale(${s.toFixed(2)})"/>`;
       }
     });
     leafG.innerHTML = html;
@@ -139,7 +141,8 @@
     b.className = 'fruit fruit--' + it.kind;
     b.style.setProperty('--dur', (4.2 + (i % 3) * 0.7) + 's');
     b.style.setProperty('--delay', (-i * 0.9) + 's');
-    b.setAttribute('aria-label', `${kindName}: ${it.title}${it.org ? ', ' + it.org : ''}. Pluck to read more.`);
+    it.name = `${kindName}: ${it.title}${it.org ? ', ' + it.org : ''}`;
+    b.setAttribute('aria-label', `${it.name}. Pluck to read more.`);
     b.innerHTML = `<span class="fruit-swing"><span class="string"></span><span class="fruit-body"><svg viewBox="${vb}"><use href="#${sym}"/></svg></span><span class="fruit-label">${it.label}</span></span>`;
     b.addEventListener('click', () => pluck(it));
     stage.appendChild(b);
@@ -162,8 +165,55 @@
   }
   placeFruit();
 
-  const picked = new Set();
+  const picked = new Set();   // ever picked: drives the "x of 8" progress and the finale
+  const state = new Map();    // id -> 'hanging' | 'fallen' | 'growing'
+  items.forEach(it => state.set(it.id, 'hanging'));
   let current = null;
+
+  const LABEL = {
+    hanging: 'Pluck to read more.',
+    fallen: 'Picked. Open to read again.',
+    growing: 'Growing back. Open to read.',
+  };
+  function setState(it, s) {
+    state.set(it.id, s);
+    const b = els.get(it.id);
+    b.classList.toggle('is-picked', s === 'fallen');
+    b.classList.toggle('is-growing', s === 'growing');
+    b.setAttribute('aria-label', `${it.name}. ${LABEL[s]}`);
+  }
+
+  // Each new pluck moves every earlier pick one stage on:
+  // fallen -> growing (an unripe fruit buds on its branch) -> hanging (ripe, ready to pluck again)
+  function growOthers() {
+    items.forEach(o => {
+      const s = state.get(o.id);
+      if (s === 'fallen') regrow(o);
+      else if (s === 'growing') ripen(o);
+    });
+  }
+  function regrow(it) {
+    const b = els.get(it.id);
+    const body = b.querySelector('.fruit-body');
+    const bud = () => {
+      body.getAnimations().forEach(a => a.cancel());
+      body.style.transform = '';
+      b.querySelector('.fruit-swing').style.transform = '';
+      body.style.transition = 'none'; // start small straight away, don't shrink from full size
+      setState(it, 'growing');
+      body.offsetWidth;
+      body.style.transition = '';
+      if (!reduce) body.animate([{ transform: 'scale(.1)', transformOrigin: '50% 0', opacity: 0 }, { transform: 'scale(1)', transformOrigin: '50% 0', opacity: 1 }], { duration: 600, easing: 'cubic-bezier(.2, 0, 0, 1)' });
+    };
+    if (reduce) return bud();
+    // the fallen fruit sinks into the soil, then a bud appears on the branch
+    const at = body.style.transform;
+    body.animate([{ transform: at, opacity: 1 }, { transform: at + ' scale(.6)', opacity: 0 }], { duration: 320, easing: 'cubic-bezier(.4, 0, 1, 1)', fill: 'forwards' })
+      .finished.then(bud);
+  }
+  function ripen(it) {
+    setState(it, 'hanging'); // tree.css springs it back to full size and colour
+  }
 
   // where a fallen fruit rests: same x, sitting on the soil, nudged so neighbours don't stack
   function dropDistance(it) {
@@ -201,15 +251,12 @@
   }
 
   function pluck(it) {
-    const b = els.get(it.id);
-    if (!picked.has(it.id)) {
-      picked.add(it.id);
-      b.classList.add('is-picked');
-      settle(it, true).then(() => show(it));
-      updateCount();
-    } else {
-      show(it);
-    }
+    if (state.get(it.id) !== 'hanging') return show(it); // fallen or still growing: just read it
+    growOthers();
+    picked.add(it.id);
+    setState(it, 'fallen');
+    settle(it, true).then(() => show(it));
+    updateCount();
   }
 
   function show(it) {
@@ -231,18 +278,22 @@
     it.tags.forEach(t => { const li = document.createElement('li'); li.textContent = t; tags.appendChild(li); });
     const act = q('[data-actions]');
     const talk = it.kind === 'role' ? 'Ask me about this role' : it.kind === 'project' ? 'Want something like this?' : 'Let’s talk';
-    act.innerHTML = `<a class="btn btn--lime btn--sm" href="${CONTACT}">${talk} <svg><use href="#i-arrow"/></svg></a>` +
-      it.links.map(([t, u]) => `<a class="link-arrow" href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('');
-    q('[data-finale]').hidden = picked.size !== items.length;
+    act.innerHTML = `<a class="btn btn--sm" href="${CONTACT}">${talk} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>` +
+      it.links.map(([t, u]) => `<a class="link-arrow" href="${u}" target="_blank" rel="noopener">${t} <svg aria-hidden="true"><use href="#i-external"/></svg></a>`).join('');
+    const finale = q('[data-finale]');
+    const done = picked.size === items.length;
+    finale.hidden = !done;
+    // milestone (Clearleaf celebration tier): a few leaves fall from the canopy, once per visitor
+    if (done) window.Clearleaf?.leaf.moment(svg.querySelector('#canopy-back'), 'whole-tree', { count: 3 });
     layout.classList.add('has-pick');
     document.body.classList.add('sheet-open');
-    panel.scrollTop = 0;
+    scroller.scrollTop = 0;
     panel.focus({ preventScroll: true });
   }
 
   function close() {
     document.body.classList.remove('sheet-open');
-    if (innerWidth > 900) layout.classList.remove('has-pick');
+    if (!sheetMode.matches) layout.classList.remove('has-pick');
     current && els.get(current).classList.remove('is-current');
     current && els.get(current).focus({ preventScroll: true });
     current = null;
@@ -255,19 +306,72 @@
   }
 
   panel.querySelector('.panel-close').addEventListener('click', close);
-  // on phones, tapping the tree (not a fruit) closes the sheet
+  // desktop: clicking the bare tree (not a fruit) closes the panel
   stage.addEventListener('click', e => {
     if (document.body.classList.contains('sheet-open') && !e.target.closest('.fruit, .roots-link')) close();
   });
+  // phones: the sheet is modal, so tapping the scrim behind it closes it
+  const scrim = document.querySelector('.sheet-scrim');
+  scrim.addEventListener('click', close);
+
+  // ---- phones: swipe the sheet down to dismiss it, the way native sheets work ----
+  // Pulling down on the handle strip always drags the sheet. Pulling down on the
+  // content drags the sheet only once the content is scrolled to the top, so a
+  // long read scrolls first and the next pull down takes the sheet away.
+  let drag = null;
+  panel.addEventListener('touchstart', e => {
+    if (!sheetMode.matches || e.touches.length > 1 || e.target.closest('.panel-close')) return;
+    const y = e.touches[0].clientY;
+    drag = { y0: y, last: y, t: e.timeStamp, v: 0, active: false, moved: false, onHandle: !scroller.contains(e.target) };
+  }, { passive: true });
+  panel.addEventListener('touchmove', e => {
+    if (!drag) return;
+    const y = e.touches[0].clientY;
+    if (Math.abs(y - drag.y0) > 6) drag.moved = true;
+    if (!drag.active) {
+      // only take over before the browser has started scrolling the content
+      if (y > drag.last && e.cancelable && (drag.onHandle || scroller.scrollTop <= 0)) {
+        drag.active = true;
+        drag.y0 = drag.last;
+        panel.style.transition = scrim.style.transition = 'none';
+      } else {
+        drag.last = y;
+        return;
+      }
+    }
+    e.preventDefault();
+    const dy = Math.max(0, y - drag.y0);
+    drag.v = (y - drag.last) / Math.max(1, e.timeStamp - drag.t);
+    drag.last = y;
+    drag.t = e.timeStamp;
+    panel.style.transform = `translateY(${dy}px)`;
+    scrim.style.opacity = String(1 - dy / panel.offsetHeight);
+  }, { passive: false });
+  function endDrag(cancelled) {
+    const d = drag;
+    drag = null;
+    if (!d) return;
+    if (!d.active) {
+      if (!cancelled && d.onHandle && !d.moved) close(); // tapping the handle closes too
+      return;
+    }
+    const dy = d.last - d.y0;
+    panel.style.transition = panel.style.transform = scrim.style.transition = scrim.style.opacity = '';
+    // far enough or flicked: let it go; otherwise it springs back
+    if (!cancelled && (dy > panel.offsetHeight * 0.25 || d.v > 0.5)) close();
+  }
+  panel.addEventListener('touchend', () => endDrag(false));
+  panel.addEventListener('touchcancel', () => endDrag(true));
   addEventListener('keydown', e => { if (e.key === 'Escape' && current) close(); });
   panel.querySelector('[data-reset]').addEventListener('click', () => {
-    picked.forEach(id => {
-      const b = els.get(id);
+    items.forEach(it => {
+      const b = els.get(it.id);
       const body = b.querySelector('.fruit-body');
       body.getAnimations().forEach(a => a.cancel());
       body.style.transform = '';
       b.querySelector('.fruit-swing').style.transform = '';
-      b.classList.remove('is-picked', 'is-current');
+      b.classList.remove('is-current');
+      setState(it, 'hanging');
     });
     picked.clear();
     updateCount();
@@ -280,11 +384,12 @@
   let rt;
   addEventListener('resize', () => {
     clearTimeout(rt);
-    rt = setTimeout(() => (placeFruit(), picked).forEach(id => {
-      const it = items.find(i => i.id === id);
-      const body = els.get(id).querySelector('.fruit-body');
-      body.style.transform = '';
-      settle(it, false);
-    }), 120);
+    rt = setTimeout(() => {
+      placeFruit();
+      items.filter(it => state.get(it.id) === 'fallen').forEach(it => {
+        els.get(it.id).querySelector('.fruit-body').style.transform = '';
+        settle(it, false);
+      });
+    }, 120);
   });
 })();

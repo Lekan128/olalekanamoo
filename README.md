@@ -11,6 +11,13 @@ Everything that gets published lives in `public/`.
 | `roots.html` | Mechanical engineering background |
 | `thanks.html` | Shown after the contact form is sent without JavaScript |
 
+## Design
+
+The site is built on **Clearleaf**, my design system (`~/Documents/my-design`): Pine + Sage colour tokens in light and dark, Source Sans 3 for reading, Bricolage Grotesque for headings, and one Mr Dafoe script word per page. All colours are tokens at the top of `public/assets/css/site.css`, and the tree illustration's colours are at the top of `tree.css`.
+
+- **Signature layer:** `public/assets/js/leaf.js` is the falling leaf. It shows on calm pages, stays quiet near the contact form and falls once as a moment when a message is sent or the whole tree is picked. It's off with reduced motion, and visitors can switch it off in the footer. Delete the file to retire it.
+- **Àdìrẹ textures:** `public/assets/img/adire-band.svg` was generated from the Clearleaf template with the seed `olalekan-amoo`. It's used only on the footer band, never behind text.
+
 ## Preview locally
 
 ```sh

@@ -5,27 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tree mode — Olalekan Amoo</title>
   <meta name="description" content="Pick fruit from the tree to explore Olalekan Amoo's roles, projects and certifications.">
-  <meta name="theme-color" content="#1f3a2b">
+  <meta name="theme-color" content="#F5FAF8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0C1210" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://olalekanamoo.netlify.app/tree.html">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <meta property="og:title" content="Pick from Olalekan's tree">
   <meta property="og:description" content="Each fruit is a role, a project or a certificate. Pluck one to see what's inside.">
   <meta property="og:image" content="https://olalekanamoo.netlify.app/assets/img/og-card.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-sub-400-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/mr-dafoe-sub.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
   <link rel="stylesheet" href="assets/css/tree.css">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>(()=>{const r=document.documentElement;r.classList.add('js');try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')r.dataset.theme=t}catch(e){}})()</script>
 </head>
 <body class="tree-page">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="sprout-mark" viewBox="0 0 32 32"><g stroke="#13281c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 30.5V15" fill="none"/><path d="M16 18.5C11 18.8 6.2 16 5 9.6c6.1-.9 10.4 2.4 11 8.9z" fill="#c5e06a"/><path d="M16 15.2c.6-6.6 5.4-10 12-9.4-.7 6.7-5.3 10.1-12 9.4z" fill="#c5e06a"/><path d="M8.6 12.4c2.6 1.3 4.6 3.1 6.4 5.4M24.6 9.2c-2.7 1.4-5 3.3-7.2 5.6" fill="none" stroke-width="1"/></g></symbol>
-    <symbol id="i-leaf" viewBox="0 0 24 24"><path fill="currentColor" d="M20.5 3.5C10.8 3.4 4 8.4 4 15.6c0 1.6.4 3 1 4.4 1.4-5.6 5.2-9.5 10.6-11.8-4.6 3-7.6 7-9 12.3 1 .3 2 .5 3.1.5 7.1 0 10.8-6.2 10.8-17.5z"/></symbol>
-    <symbol id="i-tree" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 44V26M24 32l-6-5M24 29l7-6"/><path d="M14 30a9 9 0 0 1-1-17.5A11 11 0 0 1 34 10a9 9 0 0 1 1 18.5"/><circle cx="16" cy="22" r="2.4" fill="currentColor"/><circle cx="31" cy="18" r="2.4" fill="currentColor"/><circle cx="24" cy="14" r="2.4" fill="currentColor"/></symbol>
-    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="leaf-mark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6 6 4 11 5 16c.6 3 2.7 5 5.4 5.8L12 23l1.6-1.2C16.3 21 18.4 19 19 16c1-5-1-10-7-14z"/><path d="M12 6v14.5M12 10.5l-3-2.4M12 14l3.2-2.6M12 17.4l-2.6-2" fill="none" stroke="var(--mark-vein, #fff)" stroke-opacity=".75" stroke-width="1.3" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-tree" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 44V26M24 32l-6-5M24 29l7-6"/><path d="M14 30a9 9 0 0 1-1-17.5A11 11 0 0 1 34 10a9 9 0 0 1 1 18.5"/><circle cx="16" cy="22" r="2.4" fill="currentColor"/><circle cx="31" cy="18" r="2.4" fill="currentColor"/><circle cx="24" cy="14" r="2.4" fill="currentColor"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
     <!-- fruit drawings -->
     <symbol id="f-role" viewBox="0 0 60 66">
       <path d="M30 12c16 0 26 11 26 26S45 64 30 64 4 53 4 38s10-26 26-26z" fill="#a83a44"/>
@@ -59,7 +65,7 @@
   <div class="wrap">
     <nav class="nav" aria-label="Main">
       <a class="brand" href="./" aria-label="Olalekan Amoo, home">
-        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#sprout-mark"/></svg>
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#leaf-mark"/></svg>
         Olalekan Amoo
       </a>
       <ul class="nav-links">
@@ -69,22 +75,23 @@
         <li><a href="roots.html">Mechanical Eng.</a></li>
       </ul>
       <a class="nav-tree" href="./"><svg aria-hidden="true"><use href="#i-list"/></svg>Classic view</a>
-      <a class="btn btn--lime btn--sm nav-cta" href="./#contact">Let's talk</a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><svg class="i-open"><use href="#i-menu"/></svg><svg class="i-shut"><use href="#i-close"/></svg></button>
+      <button class="icon-btn theme-btn" type="button" aria-label="Switch theme"><svg class="i-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="i-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+      <a class="btn btn--sm nav-cta" href="./#contact">Let's talk</a>
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><svg class="i-open" aria-hidden="true"><use href="#i-menu"/></svg><svg class="i-shut" aria-hidden="true"><use href="#i-close"/></svg></button>
     </nav>
     <div class="mobile-menu" id="mobile-menu">
       <p class="mm-label">View</p>
       <div class="mode-switch mode-switch--full" role="group" aria-label="View mode">
-        <a href="./"><svg><use href="#i-list"/></svg>Classic</a>
-        <span aria-current="page"><svg viewBox="0 0 48 48"><use href="#i-tree"/></svg>Tree</span>
+        <a href="./"><svg aria-hidden="true"><use href="#i-list"/></svg>Classic</a>
+        <span aria-current="page"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-tree"/></svg>Tree</span>
       </div>
-      <ol class="mm-links">
-        <li><a href="./#work"><span class="mm-no">01</span>Work</a></li>
-        <li><a href="./#services"><span class="mm-no">02</span>Services</a></li>
-        <li><a href="./#about"><span class="mm-no">03</span>About</a></li>
-        <li><a href="roots.html"><span class="mm-no">04</span>Mechanical Eng.</a></li>
-      </ol>
-      <a class="btn btn--lime mm-cta" href="./#contact">Let's talk <svg><use href="#i-arrow"/></svg></a>
+      <ul class="mm-links">
+        <li><a href="./#work">Work</a></li>
+        <li><a href="./#services">Services</a></li>
+        <li><a href="./#about">About</a></li>
+        <li><a href="roots.html">Mechanical engineering</a></li>
+      </ul>
+      <a class="btn mm-cta" href="./#contact">Let's talk <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <p class="mm-direct">
         <a href="mailto:olalekanamoo128@gmail.com">Email</a>
         <a href="https://wa.me/2348062740991" target="_blank" rel="noopener">WhatsApp</a>
@@ -96,9 +103,9 @@
 
 <main class="tree-layout" id="tree">
   <div class="tree-intro" id="tree-intro">
-    <p class="eyebrow"><span class="no">Tree mode</span>Hands-on</p>
+    <p class="eyebrow">Tree mode</p>
     <h1>Pick a <span class="script">fruit.</span></h1>
-    <p>Everything on this tree is part of my story: roles, side projects and certificates. Tap one to pluck it and see what's inside.</p>
+    <p>Everything on this tree is part of my story: roles, side projects and certificates. Tap one to pluck it and see what's inside. Picked fruit grows back as you explore.</p>
     <ul class="legend">
       <li><svg viewBox="0 0 60 66"><use href="#f-role"/></svg>Roles I've held</li>
       <li><svg viewBox="0 0 60 66"><use href="#f-project"/></svg>Things I've built</li>
@@ -113,12 +120,12 @@
     <div class="stage" id="stage">
       <svg viewBox="0 0 1000 1000" aria-hidden="true" focusable="false">
         <!-- arch backdrop, same shape as the portrait frames -->
-        <path d="M110 880V500a390 390 0 0 1 780 0v380z" fill="#e5ecdb"/>
+        <path d="M110 880V500a390 390 0 0 1 780 0v380z" class="t-sky"/>
         <!-- soil -->
-        <path d="M30 884C200 874 800 874 970 884 950 950 800 998 500 998S50 950 30 884z" fill="#ebe2d1"/>
-        <path d="M30 884C200 874 800 874 970 884" fill="none" stroke="#c9b99c" stroke-width="2"/>
+        <path d="M30 884C200 874 800 874 970 884 950 950 800 998 500 998S50 950 30 884z" class="t-soil"/>
+        <path d="M30 884C200 874 800 874 970 884" class="t-soil-line" fill="none" stroke-width="2"/>
         <!-- roots -->
-        <g fill="none" stroke="#9c8063" stroke-linecap="round" opacity=".9">
+        <g class="t-roots" fill="none" stroke-linecap="round">
           <path d="M488 884c-18 34-58 56-112 70" stroke-width="9"/>
           <path d="M512 884c20 38 66 54 128 64" stroke-width="9"/>
           <path d="M500 888c-2 40 4 70-2 104" stroke-width="7"/>
@@ -127,23 +134,23 @@
           <path d="M420 944c-26 6-46 18-62 34M598 942c30 6 50 16 64 32M376 954c-20-4-40-2-60 6M500 950c-14 10-22 22-26 40" stroke-width="3"/>
         </g>
         <!-- canopy (back layer) -->
-        <g id="canopy-back" fill="#a9c093">
+        <g id="canopy-back" class="t-canopy">
           <circle cx="250" cy="470" r="118"/><circle cx="350" cy="350" r="138"/><circle cx="500" cy="262" r="158"/>
           <circle cx="650" cy="345" r="140"/><circle cx="755" cy="465" r="118"/><circle cx="500" cy="420" r="160"/>
           <circle cx="400" cy="500" r="110"/><circle cx="610" cy="500" r="112"/>
         </g>
         <!-- canopy highlights -->
-        <g fill="#c4d4b1">
+        <g class="t-canopy-hi">
           <circle cx="330" cy="320" r="92"/><circle cx="480" cy="225" r="104"/><circle cx="640" cy="310" r="88"/>
           <circle cx="235" cy="440" r="64"/><circle cx="770" cy="430" r="62"/>
         </g>
         <g id="leaves"></g>
         <!-- trunk -->
-        <path d="M464 886c8-96 12-196 16-290 1-24-4-44-12-62l22-6c8 14 10 30 10 42 2-12 8-26 18-38l18 12c-10 14-14 34-14 52 4 94 8 194 16 290z" fill="#5b4532"/>
-        <path d="M436 888c18-8 30-20 34-40h60c4 20 16 32 34 40z" fill="#5b4532"/>
-        <path d="M490 860c-2-80 0-170 6-250" stroke="#7a5f47" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>
+        <path d="M464 886c8-96 12-196 16-290 1-24-4-44-12-62l22-6c8 14 10 30 10 42 2-12 8-26 18-38l18 12c-10 14-14 34-14 52 4 94 8 194 16 290z" class="t-bark"/>
+        <path d="M436 888c18-8 30-20 34-40h60c4 20 16 32 34 40z" class="t-bark"/>
+        <path d="M490 860c-2-80 0-170 6-250" class="t-grain" stroke-width="3" fill="none" stroke-linecap="round"/>
         <!-- branches (ids are used to hang fruit) -->
-        <g fill="none" stroke="#5b4532" stroke-linecap="round">
+        <g class="t-branches" fill="none" stroke-linecap="round">
           <path id="b1" d="M488 640C440 600 360 566 228 548" stroke-width="15"/>
           <path id="b2" d="M512 628C572 590 650 562 782 546" stroke-width="15"/>
           <path id="b3" d="M492 596C470 520 410 444 318 384" stroke-width="13"/>
@@ -155,17 +162,19 @@
           <path id="t4" d="M612 444C632 394 642 352 632 302" stroke-width="6"/>
         </g>
         <!-- grass tufts -->
-        <g stroke="#7f9a6c" stroke-width="3" stroke-linecap="round" fill="none">
+        <g class="t-grass" stroke-width="3" stroke-linecap="round" fill="none">
           <path d="M150 882l-6-18M156 882l2-22M162 882l8-16M300 882l-5-14M306 882l3-18M720 882l-4-16M726 882l3-20M732 882l7-13M860 882l-5-15M866 882l4-19"/>
         </g>
       </svg>
       <p class="hint">Tap a fruit to pluck it</p>
-      <a class="roots-link" href="roots.html">The roots: Mechanical Engineering →</a>
+      <a class="roots-link" href="roots.html">The roots: mechanical engineering</a>
     </div>
   </div>
 
+  <div class="sheet-scrim" aria-hidden="true"></div>
   <aside class="panel" id="panel" aria-live="polite" aria-labelledby="panel-title" tabindex="-1">
-    <button class="panel-close" type="button" aria-label="Close details"><svg><use href="#i-close"/></svg></button>
+    <button class="icon-btn panel-close" type="button" aria-label="Close details"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div class="panel-scroll">
     <p class="panel-kind" data-kind></p>
     <h2 id="panel-title" data-title></h2>
     <p class="org" data-org></p>
@@ -177,16 +186,18 @@
     <div class="finale" data-finale hidden>
       <h3>You picked the whole tree.</h3>
       <p>That's everything I've grown so far. If something caught your eye, let's talk about what we could build next.</p>
-      <a class="btn btn--light btn--sm" href="./#contact">Start a conversation <svg><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--light btn--sm" href="./#contact">Start a conversation <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
     <div class="panel-foot">
       <div class="basket"><span class="basket-dots" aria-hidden="true"></span><span data-count>0 of 8 picked</span></div>
       <button class="text-btn" type="button" data-reset>Hang them all back</button>
     </div>
+    </div>
   </aside>
 </main>
 
 <script src="assets/js/site.js" defer></script>
+<script src="assets/js/leaf.js" defer></script>
 <script src="assets/js/tree.js" defer></script>
 </body>
 </html>
