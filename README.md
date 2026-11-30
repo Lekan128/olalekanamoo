@@ -29,6 +29,7 @@ cd public && python3 -m http.server 4321   # then open http://localhost:4321
 1. Push this folder to GitHub, then choose **Add new site → Import from Git** in Netlify. No build command is needed; the publish directory is `public` (already set in `netlify.toml`).
 2. The contact form works automatically through Netlify Forms. Submissions show up under **Site → Forms**. Turn on email notifications there.
 3. Point your domain at the site. If it isn't `olalekanamoo.com`, update the `canonical` and `og:` URLs in the three HTML files.
+4. When you change CSS or JS, bump the `?v=` date on the `<link>` and `<script>` tags in every HTML page so browsers fetch the new files instead of mixing new HTML with old styles.
 
 ## Editing content
 

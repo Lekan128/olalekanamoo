@@ -167,7 +167,7 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   font-variant-numeric: proportional-nums;
-  overflow-x: hidden;
+  overflow-x: clip; /* not hidden: that makes body a scroll container when the menu locks <html>, and the sticky header scrolls away */
 }
 img, svg { display: block; max-width: 100%; }
 main, .site-header, .site-footer { overflow-x: clip; }
@@ -283,7 +283,10 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .menu-btn[aria-expanded="true"] .i-open { display: none; }
 .menu-btn[aria-expanded="true"] .i-shut { display: block; }
 .mobile-menu {
-  display: none; position: fixed; z-index: 49; inset: var(--header-h) 0 0 0;
+  /* The header's backdrop-filter makes it the containing block for this fixed panel,
+     so size it from the viewport explicitly instead of relying on bottom: 0. */
+  display: none; position: fixed; z-index: 49; inset: var(--header-h) 0 auto 0;
+  height: calc(100vh - var(--header-h)); height: calc(100dvh - var(--header-h));
   overflow-y: auto; overscroll-behavior: contain;
   background: var(--cl-bg); border-top: 1px solid var(--cl-border);
   padding: 20px var(--gutter) 32px;
