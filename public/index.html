@@ -169,11 +169,11 @@
       <h2 class="sr-only" id="stack-title">Technical skills</h2>
       <dl class="stack-list">
         <div><dt>Languages</dt><dd>Java, Python, TypeScript</dd></div>
-        <div><dt>Frameworks</dt><dd>Spring Boot, React</dd></div>
+        <div><dt>Frameworks</dt><dd>Spring Boot, JPA/Hibernate, React</dd></div>
         <div><dt>AWS</dt><dd>EC2, ECS, S3, Lambda, RDS, VPC, SQS, CloudFront</dd></div>
         <div><dt>Azure</dt><dd>VMs, AKS, Entra ID, Blob Storage</dd></div>
         <div><dt>Data</dt><dd>PostgreSQL, MySQL</dd></div>
-        <div><dt>APIs &amp; tools</dt><dd>REST, OAuth 2.0 / OpenID Connect, Docker, Nginx, Git; working knowledge of GraphQL and gRPC</dd></div>
+        <div><dt>APIs &amp; tools</dt><dd>REST, OAuth 2.0 / OpenID Connect, Docker, Nginx, Git, GitHub Actions, JUnit, Mockito; working knowledge of GraphQL and gRPC</dd></div>
       </dl>
     </div>
   </section>
@@ -234,6 +234,29 @@
           <div class="case-body">
             <p>I built a reflection- and annotation-driven framework that compares an entity before and after a change. Adding change-tracking to a component went from 40 lines to 1, cutting instrumentation effort by 90% and standardising change-tracking across services.</p>
             <ul class="tags"><li>Java reflection</li><li>Annotations</li><li>Observability</li></ul>
+          </div>
+        </article>
+        <article class="case">
+          <div class="case-num case-num--word">500s<small>Pool-exhaustion errors stopped</small></div>
+          <div>
+            <h3>Stopping a stream of 500 errors on a new service</h3>
+            <p class="ctx">Production incident · newly launched service</p>
+          </div>
+          <div class="case-body">
+            <p>A newly launched service kept failing with 500s. Comparing the load balancer's request rate with response time and memory showed they were out of step, and the errors came from an exhausted HikariCP connection pool. While a teammate tackled other causes, I found the long-running queries holding connections (using AI to trace them back to their endpoints), added indexes, trimmed fields we didn't need, fetched data once instead of repeatedly, and stopped holding database connections while waiting on external API calls. The stream of pool-exhaustion errors stopped.</p>
+            <ul class="tags"><li>Spring Boot</li><li>HikariCP</li><li>SQL indexing</li><li>AWS ALB</li></ul>
+          </div>
+        </article>
+
+        <article class="case">
+          <div class="case-num">2<small>Tenants moved to a shared database</small></div>
+          <div>
+            <h3>Moving tenants onto a shared multi-tenant database</h3>
+            <p class="ctx">Database-per-tenant → shared PostgreSQL platform</p>
+          </div>
+          <div class="case-body">
+            <p>We moved from a separate database per institution to a new shared platform where Hibernate tenant IDs scope every query. I moved two tenants across: an internal one from the older platform, and a new client coming from a legacy MySQL application. For the client I mapped their database to the shared schema with Python scripts written with AI, guiding it on the details that mattered, then tested locally and on our develop environment before running it in production and checking the critical data landed correctly.</p>
+            <ul class="tags"><li>PostgreSQL</li><li>MySQL</li><li>Hibernate</li><li>Python</li><li>Data migration</li></ul>
           </div>
         </article>
       </div>
@@ -303,7 +326,9 @@
               </summary>
               <div class="role-body">
                 <ul>
-                  <li>Cut API latency 43%, led a zero-downtime upgrade for 300+ tenants, built a 2,000+ upload payment pipeline and a one-line change-tracking framework (details under <a class="link-arrow" href="#work">Work</a>).</li>
+                  <li>Cut API latency 43%, led a zero-downtime upgrade for 300+ tenants, helped stop a stream of connection-pool 500s, moved tenants onto a shared multi-tenant database, and built a 2,000+ upload payment pipeline and a one-line change-tracking framework (details under <a class="link-arrow" href="#work">Work</a>).</li>
+                  <li>Stopped duplicate background jobs across ECS containers by saving each job's state with every field that makes it unique, after spotting resource use drifting away from request rate.</li>
+                  <li>Made result and CGPA recalculation incremental, recomputing only the students and sessions a change affects instead of every student's full history.</li>
                   <li>Provide ongoing production support for containerised services on AWS ECS across the team's core products.</li>
                   <li>Work in a microservices ecosystem of 4+ services communicating over REST, with a central service handling service-to-service authentication.</li>
                   <li>Architected a secure external API layer with multi-tenant API keys, rate limiting and annotation-based auth.</li>
@@ -368,8 +393,8 @@
           <li>
             <a href="https://github.com/Lekan128/AiAgent" target="_blank" rel="noopener">
               <h3>AI Agent <svg aria-hidden="true"><use href="#i-external"/></svg></h3>
-              <p>A reusable Java library that lets AI systems call chosen methods in your project, with a clean abstraction layer and Maven-based dependency injection.</p>
-              <p class="stack">Java · Maven</p>
+              <p>An open-source Java library on Maven Central that lets LLMs call methods you allow-list as tools. It plans and runs multi-step tool chains, where one call's output feeds the next, with typed responses and the model of your choice. A clean abstraction layer sits between the model and your code, and Maven-based dependency injection lets it drop into existing projects.</p>
+              <p class="stack">Java · Maven · Reflection</p>
             </a>
           </li>
           <li>
