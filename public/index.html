@@ -170,10 +170,10 @@
       <dl class="stack-list">
         <div><dt>Languages</dt><dd>Java, Python, TypeScript</dd></div>
         <div><dt>Frameworks</dt><dd>Spring Boot, JPA/Hibernate, React</dd></div>
-        <div><dt>AWS</dt><dd>EC2, ECS, S3, Lambda, RDS, VPC, SQS, CloudFront</dd></div>
+        <div><dt>AWS</dt><dd>EC2, ECS, S3, Lambda, RDS, VPC, SQS, CloudFront, CloudWatch</dd></div>
         <div><dt>Azure</dt><dd>VMs, AKS, Entra ID, Blob Storage</dd></div>
-        <div><dt>Data</dt><dd>PostgreSQL, MySQL</dd></div>
-        <div><dt>APIs &amp; tools</dt><dd>REST, OAuth 2.0 / OpenID Connect, Docker, Nginx, Git, GitHub Actions, JUnit, Mockito; working knowledge of GraphQL and gRPC</dd></div>
+        <div><dt>Data</dt><dd>PostgreSQL, MySQL, Flyway</dd></div>
+        <div><dt>APIs &amp; tools</dt><dd>REST, OAuth 2.0 / OpenID Connect, Docker, Nginx, Cloudflare, Git, GitHub Actions, Bitbucket, JUnit, Mockito; working knowledge of GraphQL and gRPC</dd></div>
       </dl>
     </div>
   </section>
@@ -214,13 +214,13 @@
         </article>
 
         <article class="case">
-          <div class="case-num">2,000+<small>Concurrent uploads</small></div>
+          <div class="case-num">2,000+<small>Payments per upload</small></div>
           <div>
             <h3>A payment-upload pipeline without memory overflows</h3>
             <p class="ctx">Batch processing · student payments</p>
           </div>
           <div class="case-body">
-            <p>I designed a batch pipeline for 2,000+ concurrent student payment uploads, using file-based staging and manual entity-manager clearing to eliminate memory overflows.</p>
+            <p>I designed a batch pipeline that handles 2,000+ external student payments (scholarships and other outside payments) in a single upload, using file-based staging and manual entity-manager clearing to eliminate memory overflows.</p>
             <ul class="tags"><li>Java</li><li>JPA / Hibernate</li><li>Batch processing</li></ul>
           </div>
         </article>
@@ -296,7 +296,7 @@
         <li>
           <div>
             <h3>Integrations &amp; auth</h3>
-            <p>OAuth 2.0, OpenID Connect, Sign in with Apple, multi-tenant API keys and rate limits for third-party partners.</p>
+            <p>OAuth 2.0, OpenID Connect, Sign in with Apple, single sign-on, bot protection, multi-tenant API keys and rate limits for third-party partners.</p>
           </div>
           <p class="offer-out">Secure ways in for partners</p>
         </li>
@@ -326,12 +326,14 @@
               </summary>
               <div class="role-body">
                 <ul>
-                  <li>Cut API latency 43%, led a zero-downtime upgrade for 300+ tenants, helped stop a stream of connection-pool 500s, moved tenants onto a shared multi-tenant database, and built a 2,000+ upload payment pipeline and a one-line change-tracking framework (details under <a class="link-arrow" href="#work">Work</a>).</li>
+                  <li>Cut API latency 43%, led a zero-downtime upgrade for 300+ tenants, helped stop a stream of connection-pool 500s, moved tenants onto a shared multi-tenant database, and built a payment-upload pipeline for 2,000+ payments at a time and a one-line change-tracking framework (details under <a class="link-arrow" href="#work">Work</a>).</li>
                   <li>Stopped duplicate background jobs across ECS containers by saving each job's state with every field that makes it unique, after spotting resource use drifting away from request rate.</li>
+                  <li>Designed and shipped a configurable Result Policy Engine, so each institution sets its own academic-standing rules through draft, approve and active stages, plus multi-stage approval chains for results and graduation.</li>
                   <li>Made result and CGPA recalculation incremental, recomputing only the students and sessions a change affects instead of every student's full history.</li>
                   <li>Provide ongoing production support for containerised services on AWS ECS across the team's core products.</li>
                   <li>Work in a microservices ecosystem of 4+ services communicating over REST, with a central service handling service-to-service authentication.</li>
                   <li>Architected a secure external API layer with multi-tenant API keys, rate limiting and annotation-based auth.</li>
+                  <li>Connected the platform's login to the company's central identity provider over OAuth 2.0/OIDC, bringing its existing Google SSO to every login page; added Cloudflare Turnstile bot protection and tightened access control on write paths and role assignment.</li>
                   <li>Mentored 6 junior engineers on TDD; led internal sessions on AWS and on using AI tools well.</li>
                 </ul>
               </div>
@@ -348,7 +350,7 @@
               <div class="role-body">
                 <ul>
                   <li>Owned backend features end to end for a grocery e-commerce platform, designing the Java services behind local market deliveries.</li>
-                  <li>Implemented sign-in with OAuth 2.0 and OpenID Connect (including Sign in with Apple) alongside encrypted email/password, which improved onboarding conversion and retention.</li>
+                  <li>Implemented sign-in with OAuth 2.0 and OpenID Connect (including Sign in with Apple) alongside encrypted email/password.</li>
                   <li>Monitored DigitalOcean Droplet logs to diagnose and fix production issues quickly.</li>
                 </ul>
               </div>
